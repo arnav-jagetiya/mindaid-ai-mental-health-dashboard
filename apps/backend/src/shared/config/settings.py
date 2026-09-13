@@ -57,6 +57,12 @@ class Settings(BaseSettings):
             raise ValueError("DATABASE_URL must be provided and non-empty")
         v = v.strip()
         
+        # Ensure the asyncpg driver is explicitly used, even if a standard postgres URL is provided
+        if v.startswith("postgres://"):
+            v = v.replace("postgres://", "postgresql+asyncpg://", 1)
+        elif v.startswith("postgresql://"):
+            v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
+        
         # Asyncpg does not support standard 'sslmode' or 'channel_binding' query parameters 
         # when routed through SQLAlchemy. We clean them up and use 'ssl=require' natively.
         if "sslmode=require" in v or "aws.neon.tech" in v:
