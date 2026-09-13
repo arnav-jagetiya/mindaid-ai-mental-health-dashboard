@@ -1,0 +1,10 @@
+# Authentication & User Domain Constants
+
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+MAX_EMAIL_LENGTH = 255
+DEFAULT_TIMEZONE = "Asia/Kolkata"
+
+# Token Expiration Constants
+ACCESS_TOKEN_EXPIRE_MINUTES = 15
+REFRESH_TOKEN_EXPIRE_DAYS = 7

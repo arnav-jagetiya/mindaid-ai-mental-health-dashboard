@@ -1,0 +1,43 @@
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Backend
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+*.pyo
+
+# General Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS Generated
+.DS_Store
+Thumbs.db
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and DB
+*.log
+logs/
+*.sqlite
+*.sqlite3
+
+# Temporary / Ad-hoc scripts
+api_qa_script.py
+e2e_playwright.py
+fix_register.js
+update_*.py
+*.tsbuildinfo  
