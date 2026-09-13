@@ -55,7 +55,16 @@ class Settings(BaseSettings):
     def validate_database_url(cls, v: str) -> str:
         if not v or not v.strip():
             raise ValueError("DATABASE_URL must be provided and non-empty")
-        return v.strip()
+        v = v.strip()
+        
+        # Asyncpg does not support standard 'sslmode' or 'channel_binding' query parameters 
+        # when routed through SQLAlchemy. We clean them up and use 'ssl=require' natively.
+        if "sslmode=require" in v or "aws.neon.tech" in v:
+            if "?" in v:
+                v = v.split("?")[0]
+            v = f"{v}?ssl=require"
+            
+        return v
 
     @field_validator("jwt_secret")
     @classmethod
